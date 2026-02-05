@@ -53,14 +53,16 @@ CREATE TABLE marcador (
   period INT8 DEFAULT 1,
   possession TEXT DEFAULT 'home'
 );
-
 -- Habilitar permisos de lectura/escritura pública (Para entornos controlados)
 ALTER TABLE marcador DISABLE ROW LEVEL SECURITY;
 
 -- FORZAR que Realtime envíe todos los datos (Evita que el logo desaparezca)
 ALTER TABLE marcador REPLICA IDENTITY FULL;
-2. Instalación Local
-Bash
+```
+
+### 2. Instalación Local
+
+```Bash
 # Clonar el repositorio
 git clone [https://github.com/tu-usuario/basket-pro-obs.git](https://github.com/tu-usuario/basket-pro-obs.git)
 
@@ -70,9 +72,14 @@ npm install
 # Configurar variables de entorno (.env.local)
 NEXT_PUBLIC_SUPABASE_URL=tu_url_supabase
 NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_anon_key
+```
+
 3. Ejecutar
-Bash
+
+```Bash
 npm run dev
+```
+
 📺 Guía de Uso
 Lobby: Ve a la página principal y crea un identificador para tu partido (ej: final-2026).
 
@@ -89,5 +96,4 @@ Tip Profesional: En OBS, marca la casilla "Actualizar navegador cuando la escena
 📝 Licencia
 Distribuido bajo la Licencia MIT. Ver LICENSE para más información.
 
-Creado con ❤️ para la comunidad de streaming.
-```
+Creado con ❤️
