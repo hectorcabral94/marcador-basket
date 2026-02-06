@@ -33,6 +33,10 @@ export default function AdminPanel({ params }) {
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
+  const formatPeriod = (p) => {
+    if (p <= 4) return `Q${p}`;
+    return `E${p - 4}`; // Si p es 5, muestra E1. Si es 6, muestra E2.
+  };
 
   if (!game) return <div className="p-10 text-white text-center">Conectando...</div>
 
@@ -51,7 +55,7 @@ export default function AdminPanel({ params }) {
         </div>
         <div className="flex items-center gap-4 bg-slate-800 p-2 rounded-xl">
            <button onClick={() => update({ period: Math.max(1, game.period - 1) })} className="w-8 h-8 bg-slate-700 rounded">-</button>
-           <span className="font-bold">Q{game.period}</span>
+           <span className="font-bold">{formatPeriod(game.period)}</span>
            <button onClick={() => update({ period: game.period + 1 })} className="w-8 h-8 bg-slate-700 rounded">+</button>
         </div>
       </header>

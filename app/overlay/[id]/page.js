@@ -37,7 +37,10 @@ export default function Overlay({ params }) {
       ))}
     </div>
   )
-
+  const formatPeriod = (p) => {
+    if (p <= 4) return p;
+    return `E${p - 4}`; // Si p es 5, muestra E1. Si es 6, muestra E2.
+  };
   return (
     <div className="w-full h-screen flex justify-center items-start pt-10 bg-transparent text-white font-sans">
       <div 
@@ -57,8 +60,8 @@ export default function Overlay({ params }) {
 
         {/* CENTRO: PERIODO Y FLECHA */}
         <div className="px-6 flex flex-col items-center justify-center bg-white/5 h-full min-w-[100px]">
-            <span className="text-[10px] text-gray-500 uppercase font-black tracking-widest">Cuarto</span>
-            <span className="text-3xl font-black">{game.period}</span>
+            <span className="text-[10px] text-gray-500 uppercase font-black tracking-widest">{game.period > 4 ? 'Extra' : 'Cuarto'}</span>
+            <span className="text-3xl font-black">{formatPeriod(game.period)}</span>
             <div className="mt-1 h-4 flex items-center">
               {game.possession === 'home' ? (
                 <div className="w-0 h-0 border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent border-r-[15px] border-r-orange-500" />
