@@ -33,7 +33,7 @@ export default function Overlay({ params }) {
   const FoulBars = ({ count, color }) => (
     <div className="flex gap-1 mt-1">
       {[1, 2, 3, 4, 5].map((i) => (
-        <div key={i} className={`h-1.5 w-6 rounded-full transition-all duration-500 ${i <= count ? (count >= 5 ? 'bg-red-500 animate-pulse' : 'bg-orange-400') : 'bg-white/20'}`} />
+        <div key={i} className={`h-1.5 w-6 rounded-full transition-all duration-500 ${i <= count ? (count >= 5 ? 'bg-red-500' : 'bg-orange-400') : 'bg-white/20'}`} />
       ))}
     </div>
   )
@@ -61,9 +61,9 @@ export default function Overlay({ params }) {
             <span className="text-3xl font-black">{game.period}</span>
             <div className="mt-1 h-4 flex items-center">
               {game.possession === 'home' ? (
-                <div className="w-0 h-0 border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent border-r-[15px] border-r-orange-500 animate-pulse" />
+                <div className="w-0 h-0 border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent border-r-[15px] border-r-orange-500" />
               ) : (
-                <div className="w-0 h-0 border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent border-l-[15px] border-l-orange-500 animate-pulse" />
+                <div className="w-0 h-0 border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent border-l-[15px] border-l-orange-500" />
               )}
             </div>
         </div>
