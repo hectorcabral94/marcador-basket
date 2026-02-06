@@ -6,12 +6,18 @@ export default function AdminPanel({ params }) {
   const { id } = use(params)
   const [game, setGame] = useState(null)
   const [copied, setCopied] = useState(false)
-
+// ESTADOS LOCALES PARA LOS NOMBRES
+  const [localHome, setLocalHome] = useState('')
+  const [localAway, setLocalAway] = useState('')
   useEffect(() => {
     if (!id) return
     const fetchGame = async () => {
       const { data } = await supabase.from('marcador').select('*').eq('slug', id).maybeSingle()
-      if (data) setGame(data)
+      if (data) {
+        setGame(data)
+        setLocalHome(data.home_name)
+        setLocalAway(data.away_name)
+      }
     }
     fetchGame()
 
@@ -64,8 +70,9 @@ export default function AdminPanel({ params }) {
         {['home', 'away'].map((type) => (
           <div key={type} className="bg-slate-900 rounded-3xl p-6 border-b-8 shadow-2xl transition-all" style={{ borderColor: game[`${type}_color`] }}>
             <input 
-              value={game[`${type}_name`]} 
-              onChange={(e) => update({ [`${type}_name`]: e.target.value })}
+              value={type == 'home' ? localHome : localAway}
+              onChange={(e) => type == 'home' ? setLocalHome(e.target.value) : setLocalAway(e.target.value)}
+              onBlur={() => update({ [`${type}_name`]: type == 'home' ? localHome : localAway })}
               className="bg-slate-800 w-full p-3 rounded-xl font-black text-center text-xl outline-none mb-2"
             />
             <input 
